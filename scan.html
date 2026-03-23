@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Scan Skin</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <h2>Scan Your Skin</h2>
+
+    <video id="video" width="300" height="200" autoplay></video>
+    <br /><br />
+
+    <button onclick="capture()">Capture</button>
+
+    <br /><br />
+
+    <canvas id="canvas" width="300" height="200"></canvas>
+
+    <script>
+      navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
+        document.getElementById("video").srcObject = stream;
+      });
+    </script>
+
+    <script src="js/scripts.js"></script>
+  </body>
+</html>
